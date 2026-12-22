@@ -1,0 +1,551 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Le Vestiaire avec Longrich · Produits Longrich au Sénégal</title>
+<meta name="description" content="Boutique Longrich du Coach Alassane Thiam au Sénégal : hygiène, beauté et bien-être, commande sur WhatsApp, conseils, formations et adhésion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Figtree:wght@400;500;600;700&display=swap">
+</head><body>
+<style>
+/* Layout: boutique mobile d'abord — bandeau, filtres collants, grille de fiches, panier en tiroir bas */
+:root{
+  --bg:#f5f8f6; --surface:#ffffff; --ink:#14271f; --muted:#5b6e66; --line:#dbe5e0;
+  --leaf:#0f7a5c; --leaf-soft:#e2f2ec; --gold:#b7862b; --on-leaf:#ffffff;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1714; --surface:#16231e; --ink:#e7f0ec; --muted:#9db1a8; --line:#29392f;
+  --leaf:#3fbf94; --leaf-soft:#163a2e; --gold:#d9a94e; --on-leaf:#06150f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1714; --surface:#16231e; --ink:#e7f0ec; --muted:#9db1a8; --line:#29392f;
+  --leaf:#3fbf94; --leaf-soft:#163a2e; --gold:#d9a94e; --on-leaf:#06150f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+
+/* Hero */
+.hero{padding-block:28px 20px}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,6vw,52px);line-height:1.05;margin:.3em 0 .35em;text-wrap:balance}
+.lede{color:var(--muted);max-width:52ch;margin:0 0 18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--leaf-soft);color:var(--ink);font-weight:500}
+.hero-img{border-radius:20px;overflow:hidden;aspect-ratio:4/3;max-width:100%}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Filtres */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+.bar-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 220px;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-block:8px 2px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:var(--on-leaf);font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Grille */
+main{padding-block:20px 120px}
+.count{color:var(--muted);font-size:13px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:1/1;background:var(--leaf-soft);position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px}
+.ph b{font-family:var(--display);font-size:22px;line-height:1.15;color:var(--leaf)}
+.ph span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.soon{position:absolute;bottom:10px;left:10px;font-size:12px;font-weight:700;background:var(--gold);color:var(--on-leaf);padding:4px 10px;border-radius:999px}
+.card.is-soon .thumb img,.card.is-soon .ph{opacity:.55}
+.wait{font-size:13px;font-weight:600;color:var(--gold);text-decoration:none;white-space:nowrap}
+.tag{position:absolute;top:10px;left:10px;font-size:11px;font-weight:600;background:var(--surface);color:var(--ink);padding:3px 9px;border-radius:999px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.name{font-weight:600;font-size:15px;line-height:1.3;margin:0}
+.desc{color:var(--muted);font-size:13px;margin:0;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.price{font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
+.price small{font-weight:500;color:var(--muted);font-size:11px}
+.add{border:none;background:var(--leaf);color:var(--on-leaf);border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:17px;cursor:pointer}
+.qty output{min-width:18px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* Panier */
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.cartbar .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.cartinfo{flex:1;min-width:0}
+.cartinfo strong{display:block;font-variant-numeric:tabular-nums;font-size:17px}
+.cartinfo span{color:var(--muted);font-size:13px}
+.ghost{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit;font-weight:600;cursor:pointer}
+.wa{display:inline-flex;align-items:center;gap:8px;background:var(--leaf);color:var(--on-leaf);border-radius:12px;padding:11px 16px;font-weight:700;text-decoration:none;white-space:nowrap}
+.wa[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.sheet{border-top:1px solid var(--line);max-height:46vh;overflow:auto}
+.sheet ul{list-style:none;margin:0;padding:8px 0}
+.sheet li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.sheet li span:last-child{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+
+/* Pied */
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:13px}
+footer p{margin:0 0 6px;max-width:70ch}
+.mentor{padding-block:8px 32px}
+.mentor-card{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.avatar{flex:none;width:64px;height:64px;border-radius:50%;background:var(--leaf-soft);color:var(--leaf);display:grid;place-items:center;font-family:var(--display);font-size:28px;font-weight:700}
+.mentor-txt{flex:1 1 240px;min-width:0}
+.mentor-txt .eyebrow{margin-bottom:2px}
+.mentor-txt h2{font-family:var(--display);font-size:24px;margin:0 0 4px}
+.mentor-txt blockquote{margin:0;color:var(--muted);font-style:italic}
+.mentor-txt .phone{display:inline-block;margin-top:8px}
+.wa-sm{padding:9px 14px;font-size:14px}
+.join{padding-block:8px 16px}
+.join-card{background:var(--leaf);color:var(--on-leaf);border-radius:18px;padding:24px 22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.join-txt{flex:1 1 300px;min-width:0}
+.join-txt .eyebrow{color:var(--on-leaf);opacity:.85}
+.join-txt h2{font-family:var(--display);font-size:clamp(22px,4vw,30px);line-height:1.15;margin:4px 0 8px;text-wrap:balance}
+.join-txt ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.join-txt small{display:block;margin-top:10px;opacity:.85}
+.about{padding-block:8px 16px}
+.about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:22px;align-items:center}
+.about h2{font-family:var(--display);font-size:clamp(22px,4vw,30px);line-height:1.15;margin:4px 0 8px;text-wrap:balance}
+.about p{color:var(--muted);margin:0;max-width:52ch}
+.about video{width:100%;max-width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;display:block}
+.packs{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.packs h3{font-family:var(--display);font-size:20px;margin:0 0 4px}
+.packs .note{color:var(--muted);font-size:13px;margin:0 0 12px}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums;font-size:14px}
+.tbl th,.tbl td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th[scope=row]{text-align:left;color:var(--muted);font-weight:600}
+.tbl thead th{font-weight:700;color:var(--leaf);font-size:13px;letter-spacing:.06em}
+.tbl .cost td{font-weight:700;font-size:15px}
+.tbl .vip{background:var(--leaf-soft)}
+.kits{margin-top:18px}
+.kits h4{font-family:var(--display);font-size:18px;margin:0 0 4px}
+.kits > p{color:var(--muted);font-size:14px;margin:0 0 12px}
+.kit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kit{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.kit img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.kit div{padding:12px 14px}
+.kit b{display:block;margin-bottom:4px}
+.kit span{font-size:13px;color:var(--muted)}
+.formules{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.formules h4{font-family:var(--display);font-size:18px;margin:0 0 10px}
+.f-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.f-list li{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;font-weight:700;font-variant-numeric:tabular-nums}
+.f-list li small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.kit-wide{margin-bottom:14px}
+.kit-wide .kit img{aspect-ratio:auto;object-fit:contain;background:#fff}
+.f-info{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.f-info p{margin:0;flex:1 1 220px;min-width:0}
+@media (max-width:720px){.kit-grid{grid-template-columns:1fr}}
+@media (max-width:720px){.about-grid{grid-template-columns:1fr}}
+.join-btn{background:var(--on-leaf);color:var(--leaf);border-radius:12px;padding:12px 18px;font-weight:700;text-decoration:none;white-space:nowrap}
+.phone{font-weight:700;color:var(--ink);user-select:all}
+
+@media (max-width:720px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-img{aspect-ratio:16/9}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .body{padding:10px 10px 12px}
+  .name{font-size:14px}
+  .desc{display:none}
+  .row{flex-direction:column;align-items:stretch}
+  .add{width:100%}
+  .qty{justify-content:space-between}
+}
+
+/* Sport : titres condensés, accents diagonaux */
+h1,.about h2,.join-txt h2,.sec-title{font-style:italic;text-transform:uppercase;letter-spacing:.01em;font-weight:800}
+h1{font-size:clamp(34px,7vw,62px);line-height:.98}
+.stripe{height:6px;background:repeating-linear-gradient(-45deg,var(--leaf) 0 12px,var(--gold) 12px 24px)}
+
+/* Bandeau d'informations défilant */
+.ticker{background:var(--ink);color:var(--bg);overflow:hidden;font-size:14px;font-weight:600}
+.ticker-track{display:inline-flex;white-space:nowrap;padding-block:9px;will-change:transform;animation:tick var(--dur,60s) linear infinite}
+.ticker-track span{padding-right:64px}
+.ticker-track span::before{content:"●";color:var(--gold);margin-right:10px;font-size:10px;vertical-align:2px}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Navigation */
+.nav{border-bottom:1px solid var(--line);background:var(--surface)}
+.nav .wrap{display:flex;align-items:center;gap:16px;padding-block:10px}
+.brand{font-family:var(--display);font-style:italic;font-weight:800;font-size:22px;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--leaf)}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
+.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px}
+.links a:hover{background:var(--leaf-soft)}
+.links a.cta{background:var(--leaf);color:var(--on-leaf)}
+@media (max-width:560px){.nav .wrap{flex-wrap:wrap;gap:6px}.links{margin-left:0;width:100%}.links a{padding:6px 10px;font-size:13px}}
+
+/* Carrousel produits en rotation continue */
+.phares{padding-block:6px 18px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sec-title{font-family:var(--display);font-size:clamp(24px,4.5vw,34px);line-height:1;margin:0}
+.sec-head a{color:var(--leaf);font-weight:600;font-size:14px;white-space:nowrap}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.m-track{display:flex;gap:14px;width:max-content;animation:tick var(--dur,80s) linear infinite}
+.marquee:hover .m-track,.marquee:focus-within .m-track,.marquee.hold .m-track{animation-play-state:paused}
+.m-card{width:170px;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.m-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--leaf-soft)}
+.m-card div{padding:9px 10px 10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.m-card b{font-size:13px;line-height:1.25;font-weight:600;flex:1}
+.m-card .price{font-size:15px}
+.m-card .add{padding:6px 10px;font-size:13px}
+@media (prefers-reduced-motion:reduce){
+  .ticker-track,.m-track{animation:none}
+  .ticker-track{white-space:normal;display:block;padding-inline:16px}
+  .ticker-track [aria-hidden]{display:none!important}
+  .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .m-track [aria-hidden]{display:none!important}
+}
+
+/* Conseils et formations */
+.learn{padding-block:8px 20px}
+.learn .lead{color:var(--muted);margin:6px 0 16px;max-width:60ch}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tip{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:12px;padding:14px 16px}
+.tip b{display:block;font-family:var(--display);font-size:19px;text-transform:uppercase;font-style:italic;margin-bottom:4px}
+.tip p{margin:0;color:var(--muted);font-size:14px}
+.routine{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.routine div{background:var(--leaf-soft);border-radius:12px;padding:14px 16px}
+.routine h3{margin:0 0 6px;font-family:var(--display);font-size:20px;text-transform:uppercase;font-style:italic}
+.routine ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:3px}
+.forma{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.f-card h3{margin:0 0 4px;font-family:var(--display);font-size:22px;text-transform:uppercase;font-style:italic}
+.f-card .when{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.f-card p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.posters{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.posters a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.posters img{display:block;width:100%;aspect-ratio:1588/2246;object-fit:cover}
+.posters-note{color:var(--muted);font-size:13px;margin:8px 0 0}
+@media (max-width:720px){.routine,.forma{grid-template-columns:1fr}.posters{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+
+<div class="ticker" id="ticker" role="region" aria-label="Informations"><div class="ticker-track" id="tickerTrack"></div></div>
+<nav class="nav" aria-label="Menu principal">
+  <div class="wrap">
+    <a class="brand" href="#top">Le <b>Vestiaire</b></a>
+    <div class="links">
+      <a href="#boutique">Boutique</a>
+      <a href="#conseils">Conseils</a>
+      <a href="#formations">Formations</a>
+      <a class="cta" href="#partenaire">Devenir partenaire</a>
+    </div>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Le Vestiaire avec Longrich Sénégal</div>
+      <h1>En forme, propre et bien dans sa peau. Au quotidien.</h1>
+      <p class="lede">Choisissez vos produits, ajoutez-les au panier, puis envoyez votre commande sur WhatsApp. Je vous confirme la disponibilité et la livraison.</p>
+      <div class="badges">
+        <span class="badge">Commande par WhatsApp</span>
+        <span class="badge">Paiement Wave / Orange Money / espèces</span>
+        <span class="badge">Prix en FCFA</span>
+      </div>
+    </div>
+    <div class="hero-img"><img src="img/hero.jpg" alt="Savon au charbon de bambou Longrich et sa boîte de 3 pains"></div>
+  </div>
+</header>
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="phares" aria-labelledby="phares-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="sec-title" id="phares-title">Produits phares</h2><a href="#boutique">Tout le catalogue</a></div>
+  </div>
+  <div class="marquee" id="marquee"><div class="m-track" id="mTrack"></div></div>
+</section>
+
+<div class="bar" id="boutique">
+  <div class="wrap">
+    <div class="bar-row">
+      <input id="q" class="search" type="search" placeholder="Rechercher un produit (savon, thé, vitamine…)" aria-label="Rechercher un produit">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Catégories"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">Découvrir la marque</div>
+      <h2 id="about-title">Longrich, de l'usine à votre salle de bain</h2>
+      <p>Visitez le site de production de Longrich en Chine, ses lignes de fabrication et ses certifications, en 4 minutes.</p>
+    </div>
+    <video controls preload="none" playsinline poster="img/video-poster.jpg" aria-label="Vidéo de présentation de Longrich"><source src="media/longrich.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
+<section class="learn" id="conseils" aria-labelledby="conseils-title">
+  <div class="wrap">
+    <div class="eyebrow">Conseils et astuces</div>
+    <h2 class="sec-title" id="conseils-title">Bien utiliser vos produits</h2>
+    <p class="lead">Les bons gestes tirés de notre guide pratique. Des conseils généraux, qui ne remplacent pas un avis médical.</p>
+    <div class="tips">
+      <div class="tip"><b>Lisez la date</b><p>L'emballage indique la date de fabrication (PR) et la durée de conservation. Additionnez les deux pour connaître la date limite.</p></div>
+      <div class="tip"><b>Testez d'abord</b><p>Nouveau soin de peau ? Un peu au creux du coude, attendez 24 heures avant de l'utiliser sur le visage ou le corps.</p></div>
+      <div class="tip"><b>2 minutes de brossage</b><p>Une noisette de dentifrice au thé blanc, toutes les faces, matin et soir. Changez de brosse tous les 3 mois.</p></div>
+      <div class="tip"><b>Savon qui dure</b><p>Laissez le savon au charbon de bambou sécher dans un porte-savon troué entre deux usages : il dure beaucoup plus longtemps.</p></div>
+      <div class="tip"><b>Spécial harmattan</b><p>Après la douche, lait de corps SOD sur peau propre, en insistant sur les coudes et les genoux.</p></div>
+      <div class="tip"><b>Moustiques et enfants</b><p>Pulvérisez l'anti-moustique dans vos mains, puis appliquez sur l'enfant. Évitez yeux et bouche, et gardez la moustiquaire.</p></div>
+      <div class="tip"><b>La bonne dose</b><p>Compléments et thés : la dose de l'emballage, pas plus. Enceinte, sous traitement ou pour un enfant, demandez l'avis d'un médecin.</p></div>
+      <div class="tip"><b>Au frais</b><p>À l'abri du soleil et de la chaleur, bien fermé, hors de portée des enfants. Jamais dans une voiture garée au soleil.</p></div>
+    </div>
+    <div class="routine" aria-label="Une journée avec Longrich">
+      <div><h3>Le matin</h3><ul><li>Dentifrice au thé blanc</li><li>Douche au gel douche ou au savon au bambou</li><li>Lait de corps sur peau sèche</li><li>Déodorant sur peau propre et sèche</li></ul></div>
+      <div><h3>Dans la journée</h3><ul><li>Senteur de bouche après le repas</li><li>Crème mains après le lavage</li><li>Bien boire de l'eau</li><li>Anti-moustique en fin d'après-midi</li></ul></div>
+      <div><h3>Le soir</h3><ul><li>Savon au bambou pour enlever la poussière</li><li>Brossage avant le coucher</li><li>Huile de serpent sur talons et coudes</li></ul></div>
+    </div>
+
+    <div id="formations" style="scroll-margin-top:12px">
+      <div class="eyebrow" style="margin-top:28px">Formations</div>
+      <h2 class="sec-title">Apprendre avec le Coach</h2>
+      <div class="forma">
+        <div class="f-card">
+          <span class="when">Clients · gratuit</span>
+          <h3>Découvrir les produits</h3>
+          <p>Quel produit pour quel besoin, comment l'utiliser, comment lire les dates : une séance courte, en ligne ou en petit groupe, sur rendez-vous.</p>
+          <a class="wa wa-sm" href="https://wa.me/221778124043?text=Bonjour%20Coach%2C%20je%20souhaite%20participer%20%C3%A0%20une%20s%C3%A9ance%20de%20d%C3%A9couverte%20des%20produits%20Longrich." target="_blank" rel="noopener">Réserver ma place</a>
+        </div>
+        <div class="f-card">
+          <span class="when">Futurs partenaires · gratuit</span>
+          <h3>Présentation de l'opportunité</h3>
+          <p>Comprendre le fonctionnement de Longrich, les niveaux d'adhésion et l'accompagnement de l'équipe, avant tout engagement.</p>
+          <a class="wa wa-sm" href="https://wa.me/221778124043?text=Bonjour%20Coach%2C%20je%20souhaite%20assister%20%C3%A0%20la%20pr%C3%A9sentation%20de%20l%27opportunit%C3%A9%20Longrich." target="_blank" rel="noopener">Recevoir le prochain créneau</a>
+        </div>
+      </div>
+      <div class="posters">
+        <a href="img/aff/cles_succes.jpg" target="_blank" rel="noopener"><img src="img/aff/cles_succes.jpg" alt="Affiche : les 8 clés pour réussir chez Longrich" loading="lazy"></a>
+        <a href="img/aff/piliers_mlm.jpg" target="_blank" rel="noopener"><img src="img/aff/piliers_mlm.jpg" alt="Affiche : les 6 piliers du marketing de réseau" loading="lazy"></a>
+        <a href="img/aff/vente_parrainage.jpg" target="_blank" rel="noopener"><img src="img/aff/vente_parrainage.jpg" alt="Affiche : vendre avec méthode, parrainer avec sincérité" loading="lazy"></a>
+      </div>
+      <p class="posters-note">Aperçu du programme suivi par les partenaires de l'équipe. Touchez une affiche pour l'agrandir.</p>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="partenaire" aria-labelledby="join-title">
+  <div class="wrap">
+    <div class="join-card">
+      <div class="join-txt">
+        <div class="eyebrow">Rejoindre l'équipe</div>
+        <h2 id="join-title">Envie de devenir partenaire Longrich ? Entrez dans le vestiaire.</h2>
+        <ul>
+          <li>Accompagnement personnalisé dès votre inscription</li>
+          <li>Coaching gratuit : démarrage, vente, organisation</li>
+          <li>Soutien de toute l'équipe, avec Leader Sénéba</li>
+        </ul>
+        <small>Tous les niveaux et leur coût sont détaillés ci-dessous, et expliqués avant tout engagement.</small>
+      </div>
+      <a class="join-btn" href="https://wa.me/221778124043?text=Bonjour%20Coach%2C%20je%20souhaite%20rejoindre%20le%20r%C3%A9seau%20Longrich%20avec%20Le%20Vestiaire." target="_blank" rel="noopener">Je veux rejoindre l'équipe</a>
+    </div>
+    <div class="packs">
+      <h3>Devenir partenaire au Sénégal</h3>
+      <p class="note">Niveaux d'adhésion Longrich Sénégal. Le coût d'adhésion est converti en produits que vous recevez. PV = points volume.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col"><span hidden>Critère</span></th><th scope="col">Q-SILVER</th><th scope="col">SILVER</th><th scope="col">GOLD</th><th scope="col">PLATINUM</th><th scope="col" class="vip">PT VIP</th></tr></thead>
+          <tbody>
+            <tr class="cost"><th scope="row">Coût d'adhésion</th><td>85 000 FCFA</td><td>160 000 FCFA</td><td>340 000 FCFA</td><td>860 000 FCFA</td><td class="vip">1 860 000 FCFA</td></tr>
+            <tr><th scope="row">Qualification</th><td>60 PV</td><td>120 PV</td><td>240 PV</td><td>720 PV</td><td class="vip">1 680 PV</td></tr>
+            <tr><th scope="row">Bonus de performance</th><td>8 %</td><td>8 %</td><td>10 %</td><td>12 %</td><td class="vip">12 %</td></tr>
+            <tr><th scope="row">Bonus exclusif</th><td>–</td><td>–</td><td>–</td><td>–</td><td class="vip">+1 %</td></tr>
+            <tr><th scope="row">Grade</th><td>Pré-diamant</td><td>Pré-diamant</td><td>Pré-diamant</td><td>Diamant 1</td><td class="vip">Diamant 2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kits">
+        <h4>Exemple : les kits Q-SILVER à 85 000 FCFA</h4>
+        <p>Pour vos 85 000 FCFA, vous choisissez l'un de ces deux kits de produits.</p>
+        <div class="kit-grid">
+          <figure class="kit" style="margin:0"><img src="img/kit-kr1.jpg" alt="Kit d'adhésion KR 1" loading="lazy"><div><b>Kit KR 1 · 12 produits</b><span>2 senteurs de bouche, 1 shampoing, 1 thé marron, 1 thé rose, 1 thé vert, 2 calcium, 1 savon noir au bambou, 1 déodorant, 1 dentifrice thé blanc 200 g, 1 crème mains</span></div></figure>
+          <figure class="kit" style="margin:0"><img src="img/kit-kr2.jpg" alt="Kit d'adhésion KR 2" loading="lazy"><div><b>Kit KR 2 · 11 produits</b><span>2 dentifrices thé blanc 200 g, 2 senteurs de bouche, 1 savon noir au bambou, 1 spray anti-moustique, 1 Arthro, 2 cafés cordyceps, 2 laits corporels SOD</span></div></figure>
+        </div>
+      </div>
+      <div class="formules">
+        <h4>Les autres formules d'adhésion</h4>
+        <ul class="f-list">
+          <li>160 000 FCFA<small>SILVER · Combo A, B ou C</small></li>
+          <li>220 000 FCFA<small>SILVER · Combo M, avec gobelet alcalin</small></li>
+          <li>340 000 FCFA<small>GOLD</small></li>
+          <li>860 000 FCFA<small>PLATINUM</small></li>
+          <li>1 860 000 FCFA<small>PT VIP</small></li>
+        </ul>
+        <div class="kit-grid kit-wide">
+          <figure class="kit" style="margin:0"><img src="img/kit-silver.jpg" alt="Kits SILVER à 160 000 FCFA : Combo A, Combo B et Combo C, avec la liste des produits" loading="lazy"><div><b>SILVER · 160 000 FCFA · 120 PV</b><span>Trois compositions au choix (Combo A, B ou C). Bonus de parrainage 30 000 F, bonus de performance 8 %.</span></div></figure>
+          <figure class="kit" style="margin:0"><img src="img/kit-silver-m-gold.jpg" alt="Kit SILVER Combo M à 220 000 FCFA et kit GOLD à 340 000 FCFA, avec la liste des produits" loading="lazy"><div><b>SILVER Combo M · 220 000 FCFA · GOLD · 340 000 FCFA</b><span>Le Combo M est un niveau SILVER (120 PV) enrichi, avec notamment le gobelet alcalin. Le GOLD (240 PV) donne 60 000 F de bonus de parrainage et 10 % de bonus de performance.</span></div></figure>
+        </div>
+        <div class="f-info">
+          <p>Vous souhaitez connaître le contenu d'une formule ou savoir laquelle correspond à vos objectifs ? Contactez-nous sur WhatsApp : nous vous présentons chaque option en détail, sans engagement.</p>
+          <a class="wa wa-sm" href="https://wa.me/221778124043?text=Bonjour%20Coach%2C%20je%20souhaite%20des%20informations%20sur%20les%20formules%20d%27adh%C3%A9sion%20Longrich." target="_blank" rel="noopener">Demander un conseil</a>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mentor" aria-labelledby="mentor-title">
+  <div class="wrap">
+    <div class="mentor-card">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div class="mentor-txt">
+        <div class="eyebrow">Ma marraine et mentor</div>
+        <h2 id="mentor-title">Leader Sénéba</h2>
+        <blockquote>« Ma marraine et mentor depuis le début. »</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Commandes et conseils :</strong> <span class="phone">+221 77 812 40 43</span> (WhatsApp)</p>
+    <p>Le Vestiaire avec Longrich est tenu par Coach Alassane Thiam, distributeur indépendant des produits Longrich. Ce site n'est pas le site officiel de la marque.</p>
+    <p>Les compléments alimentaires ne remplacent pas une alimentation variée ni un avis médical. Demandez conseil en cas de grossesse, de traitement ou pour un enfant. Aucun produit de cette boutique n'est un médicament : en cas de problème de santé, consultez un médecin et ne modifiez pas votre traitement.</p>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar">
+  <div class="sheet" id="sheet" hidden><div class="wrap"><ul id="lines"></ul></div></div>
+  <div class="wrap">
+    <div class="cartinfo"><strong id="total">0 FCFA</strong><span id="items">Panier vide</span></div>
+    <button class="ghost" id="toggle" type="button" aria-expanded="false">Voir</button>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Commander sur WhatsApp</a>
+  </div>
+</div>
+
+<script>
+/* ==== MESSAGES D'INFORMATION (bandeau défilant en haut de la page) ====
+   Pour ajouter, modifier ou supprimer un message : une ligne entre guillemets par message.
+   Vitesse de lecture : VITESSE_INFOS pixels par seconde (60 = vitesse moyenne). */
+const INFOS=[
+  "Commandez sur WhatsApp au +221 77 812 40 43 : choisissez vos produits, envoyez votre panier, je vous confirme la livraison.",
+  "Paiement par Wave, Orange Money ou en espèces.",
+  "Plus de 40 produits Longrich en ligne, avec photos et prix en FCFA.",
+  "Astuce : vérifiez la date de fabrication (PR) et la durée de conservation sur chaque emballage.",
+  "Envie de devenir partenaire ? Les formules d'adhésion commencent à 85 000 FCFA. Présentation gratuite sur rendez-vous."
+];
+const VITESSE_INFOS=60;
+/* Produits du carrousel « Produits phares » (identifiants du catalogue ci-dessous) */
+const PHARES=["dent-gm","savon","sod","gel-or","cafe","ginger","the","vitc","calcium","shampoing","creme-main","antidouleur","huile-gm","senteur"];
+const WA="221778124043";
+const CATS=["Tout","Bucco-dentaire","Corps & peau","Bien-être","Maison & divers"];
+// [id, nom, catégorie, prix, image, description]
+const P=[
+ ["dent-pm","Pâte dentifrice thé blanc 100 g (PM)","Bucco-dentaire",2800,"dentifrice","Menthe, extrait de thé blanc et xylitol. Petit format."],
+ ["dent-gm","Pâte dentifrice thé blanc 200 g (GM)","Bucco-dentaire",4800,"dentifrice","Le même dentifrice en grand format familial."],
+ ["dent-enfant","Dentifrice enfants à la fraise","Bucco-dentaire",2800,"dent-enfant","Goût fraise, pour les enfants. Utilisation sous la surveillance d'un adulte."],
+ ["brosse","Brosse à dents adulte","Bucco-dentaire",1500,"brosse","Brosse souple, coloris vert, bleu ou rose : précisez dans votre message."],
+ ["senteur","Senteur bouche (spray)","Bucco-dentaire",3600,"senteur","Spray thé blanc et menthe, à garder dans la poche."],
+ ["sod","Lait SOD au placenta ovin","Corps & peau",5400,"sod","Lait corporel hydratant à la vitamine E, 200 ml."],
+ ["lotion","Lotion corporelle rajeunissante","Corps & peau",5400,"lotion","Hydrate et adoucit la peau, 165 ml."],
+ ["huile-gm","Snake Oil sérum (120 ml)","Corps & peau",6000,"huile","Huile multi-usage : cheveux, massage et peau sèche (talons, coudes)."],
+ ["huile-pm","Snake Oil gel (80 ml)","Corps & peau",5000,"huile-pm","Soin pour la peau, apprécié en massage des muscles fatigués."],
+ ["creme-main","Crème mains éclaircissante","Corps & peau",4800,"creme-main","Hydrate et adoucit les mains, tube de 100 g."],
+ ["serviette","Serviettes hygiéniques Superbklean (détail)","Corps & peau",5000,"serviette","Flux faible, normal, fort ou protège-slips : précisez dans votre message."],
+ ["savon","Savon charbon de bambou (paquet de 3)","Corps & peau",7800,"savon","Nettoyage en profondeur, 3 pains de 100 g."],
+ ["serviette-ps","Protège-slips Superbklean (détail)","Corps & peau",5000,"serviette","Protège-slips pour le quotidien."],
+ ["shampoing","Shampoing 2 en 1 démêlant (300 ml)","Corps & peau",7800,"shampoing","Lave et démêle en un seul geste."],
+ ["gel-olive","Gel douche à l'olive Golden (1 L)","Corps & peau",11500,"gel-olive","Huile de bain parfumée à l'olive, flacon pompe d'1 litre."],
+ ["gel-or","Gel d'or : gel douche Snake Brightening (380 ml)","Corps & peau",8500,"gel-or","Gel douche à l'extrait de serpent, pour une peau nette et éclatante."],
+ ["body-wash","Gel douche au thé vert (300 ml)","Corps & peau",8000,"bodywash","Gel douche parfumé aux extraits de thé vert, pour tous les types de peau."],
+ ["deo","Déodorant","Corps & peau",4200,"deo","Fraîcheur toute la journée."],
+ ["the","Thé vert digestion (15 sachets)","Bien-être",7800,"the","Thé NutriVRich Green Tea, pour le confort digestif."],
+ ["cafe","Café au cordyceps","Bien-être",6600,"cafe","Café instantané, 10 sticks de 18 g."],
+ ["ginger","Boisson black ginger (Vitamin Drink)","Bien-être",3500,"ginger","Canette au cordyceps militaris et au gingembre noir."],
+ ["calcium","Calcium à croquer multi-minéraux","Bien-être",13200,"calcium","Complément alimentaire, 100 comprimés."],
+ ["vitc","Vitamine C à croquer (orange)","Bien-être",12600,"vitc","Complément alimentaire, 60 comprimés."],
+ ["arthro","Arthro : glucosamine, chondroïtine et gingembre","Bien-être",24000,"arthro","Complément alimentaire. Demandez conseil avant achat."],
+ ["berry","Berry oil : huile d'argousier (120 gélules)","Bien-être",36500,"berry","Complément alimentaire. Demandez conseil avant achat."],
+ ["antidouleur","Herbal cooling gel : gel rafraîchissant à la menthe (20 g)","Corps & peau",4500,"gel-menthe","Rafraîchit et apaise, soulage les démangeaisons dues aux piqûres de moustiques et d'insectes."],
+ ["moustique","Anti-moustique","Maison & divers",4800,"moustique","Protection contre les piqûres."],
+ ["lotion-menthe","Lotion de massage à la menthe","Corps & peau",2000,null,"Lotion aux plantes naturelles et à la menthe, pour le massage."],
+ ["shampoing-the","Shampoing au thé blanc (200 ml)","Corps & peau",4200,"shampoing-the","Antipelliculaire, nourrit et fortifie les cheveux."],
+ ["serviette-carton","Serviettes hygiéniques Superbklean (carton, 19 pièces)","Corps & peau",67200,"serviette-carton","Le carton complet, à l'anion. Formats au choix : précisez dans votre message."],
+ ["ps-carton","Protège-slips Superbklean (carton, 16 pièces)","Corps & peau",67200,"serviette-carton","Le carton complet de protège-slips, à l'anion."],
+ ["brosse-enfant","Brosse à dents enfants avec poupée cadeau","Bucco-dentaire",1500,"brosse-enfant","Brosse souple pour enfants, livrée avec une petite poupée."],
+ ["prebiotic","Lait de soja prébiotique (10 sticks)","Bien-être",10800,"prebiotic","Poudre de crème de soja prébiotique, à base de soja naturel."],
+ ["the-tension","Thé marron tension et diabète (15 sachets)","Bien-être",7800,null,"Thé NutriVRich Brown Tea. Ne remplace pas un traitement : demandez conseil."],
+ ["the-minceur","Thé rose minceur (15 sachets)","Bien-être",7800,null,"Thé NutriVRich Pink Tea, à associer à une alimentation équilibrée."],
+ ["gentleman","Gentleman's Superior (60 comprimés)","Bien-être",25200,"gentleman","Complément alimentaire pour homme : énergie et dynamisme. Demandez conseil avant achat."],
+ ["lady","Lady's Superior (60 comprimés)","Bien-être",25200,"lady","Vitamines et minéraux pour la femme. Demandez conseil avant achat."],
+ ["sleep","Sleep Nutrients (60 comprimés)","Bien-être",25200,"sleep","Complément à la mélatonine, à prendre le soir. Demandez conseil avant achat."],
+ ["cordyceps","Cordyceps militaris (60 gélules)","Bien-être",87500,"cordyceps-gel","Complément alimentaire. Demandez conseil avant achat."],
+ ["libao","Libao (Leopower), 160 gélules","Bien-être",30000,null,"Complément alimentaire pour homme. Demandez conseil avant achat."],
+ ["mengqian","Mengqian (160 comprimés)","Bien-être",30000,null,"Complément alimentaire pour femme. Demandez conseil avant achat."],
+ ["kit-demo","Kit de démonstration","Maison & divers",25200,null,"Kit pour présenter et faire tester les produits."],
+ ["ph","Réactif de pH et carte de comparaison","Maison & divers",2000,null,"Pour mesurer le pH de l'eau."],
+ ["gobelet","Gobelet alcalin π","Maison & divers",60000,"gobelet","Renseignez-vous sur le modèle disponible."]
+];
+const fmt=n=>n.toLocaleString("fr-FR").replace(/ | /g," ")+" FCFA";
+let cat="Tout", q="", cart={};
+try{cart=JSON.parse(localStorage.getItem("cart")||"{}")||{}}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}};
+
+const chips=document.getElementById("chips");
+CATS.forEach(c=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=c;b.setAttribute("aria-pressed",c===cat);b.onclick=()=>{cat=c;[...chips.children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===c));render()};chips.appendChild(b)});
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+
+// Produits bientôt disponibles : visibles, mais pas commandables
+const SOON=new Set(["gentleman","lady","sleep"]);
+const initials=n=>n.replace(/\(.*?\)/g,"").split(" ").filter(w=>w.length>2).slice(0,2).join(" ");
+function card(p){
+  const [id,name,c,pc,img,desc]=p, n=cart[id]||0;
+  const thumb=1?`<img src="img/v2/${id}.jpg" alt="${name}" loading="lazy">`:`<div class="ph"><div><b>${initials(name)}</b><span>Photo à venir</span></div></div>`;
+  if(SOON.has(id)){
+    const msg=encodeURIComponent(`Bonjour Le Vestiaire, prévenez-moi quand ce produit sera disponible : ${name}`);
+    return `<article class="card is-soon"><div class="thumb">${thumb}<span class="tag">${c}</span><span class="soon">Bientôt disponible</span></div><div class="body"><h3 class="name">${name}</h3><p class="desc">${desc}</p><div class="row"><span class="price">${fmt(pc)}</span><a class="wait" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Me prévenir</a></div></div></article>`;
+  }
+  const ctl=n?`<div class="qty"><button type="button" data-d="-1" data-id="${id}" aria-label="Retirer un">−</button><output>${n}</output><button type="button" data-d="1" data-id="${id}" aria-label="Ajouter un">+</button></div>`
+             :`<button class="add" type="button" data-d="1" data-id="${id}">Ajouter</button>`;
+  return `<article class="card"><div class="thumb">${thumb}<span class="tag">${c}</span></div><div class="body"><h3 class="name">${name}</h3><p class="desc">${desc}</p><div class="row"><span class="price">${fmt(pc)}</span>${ctl}</div></div></article>`;
+}
+function render(){
+  const list=P.filter(p=>(cat==="Tout"||p[2]===cat)&&(!q||(p[1]+" "+p[5]).toLowerCase().includes(q)));
+  document.getElementById("grid").innerHTML=list.map(card).join("");
+  document.getElementById("count").textContent=list.length+" produit"+(list.length>1?"s":"");
+  renderCart();
+}
+document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;cart[id]=Math.max(0,(cart[id]||0)+ +b.dataset.d);if(!cart[id])delete cart[id];save();render()});
+
+function renderCart(){
+  const rows=Object.entries(cart).map(([id,n])=>{const p=P.find(x=>x[0]===id);return p&&!SOON.has(id)?{p,n}:null}).filter(Boolean);
+  const total=rows.reduce((s,r)=>s+r.p[3]*r.n,0), count=rows.reduce((s,r)=>s+r.n,0);
+  document.getElementById("total").textContent=fmt(total);
+  document.getElementById("items").textContent=count?count+" article"+(count>1?"s":""):"Panier vide";
+  document.getElementById("lines").innerHTML=rows.map(r=>`<li><span>${r.n} × ${r.p[1]}</span><span>${fmt(r.p[3]*r.n)}</span></li>`).join("")||"<li><span>Ajoutez des produits pour commencer.</span><span></span></li>";
+  const msg="Bonjour Le Vestiaire, je souhaite commander :\n"+rows.map(r=>`- ${r.n} x ${r.p[1]} (${fmt(r.p[3]*r.n)})`).join("\n")+`\nTotal : ${fmt(total)}\nMon nom :\nMon quartier pour la livraison :`;
+  const wa=document.getElementById("wa");
+  wa.href=count?`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`:"#";
+  wa.setAttribute("aria-disabled",count?"false":"true");
+}
+const tg=document.getElementById("toggle"), sh=document.getElementById("sheet");
+tg.onclick=()=>{sh.hidden=!sh.hidden;tg.setAttribute("aria-expanded",!sh.hidden);tg.textContent=sh.hidden?"Voir":"Fermer"};
+
+function buildTicker(){
+  const t=document.getElementById("tickerTrack");
+  const one=INFOS.map(m=>`<span>${m}</span>`).join("");
+  t.innerHTML=`<div style="display:contents">${one}</div><div aria-hidden="true" style="display:contents">${one}</div>`;
+  requestAnimationFrame(()=>{t.style.setProperty("--dur",(t.scrollWidth/2/VITESSE_INFOS)+"s")});
+}
+function buildMarquee(){
+  const t=document.getElementById("mTrack");
+  const items=PHARES.map(id=>P.find(p=>p[0]===id)).filter(Boolean).map(([id,name,c,pc])=>
+    `<div class="m-card"><img src="img/v2/${id}.jpg" alt="" loading="lazy"><div><b>${name}</b><span class="price">${fmt(pc)}</span><button class="add" type="button" data-d="1" data-id="${id}">Ajouter</button></div></div>`).join("");
+  t.innerHTML=`<div style="display:contents">${items}</div><div aria-hidden="true" style="display:contents">${items.replace(/<button /g,'<button tabindex="-1" ')}</div>`;
+  requestAnimationFrame(()=>{t.style.setProperty("--dur",(t.scrollWidth/2/35)+"s")});
+  const m=document.getElementById("marquee");let hold;
+  m.addEventListener("touchstart",()=>{clearTimeout(hold);m.classList.add("hold")},{passive:true});
+  m.addEventListener("touchend",()=>{hold=setTimeout(()=>m.classList.remove("hold"),2500)},{passive:true});
+  m.addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;cart[id]=(cart[id]||0)+1;save();render();b.textContent="Ajouté ✓";setTimeout(()=>{b.textContent="Ajouter"},1200)});
+}
+render(); buildMarquee(); buildTicker();
+</script>
+
+</body></html>
