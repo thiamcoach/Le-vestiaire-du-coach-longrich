@@ -422,7 +422,8 @@ h1{font-size:clamp(34px,7vw,62px);line-height:.98}
 
 <script>
 /* ==== MESSAGES D'INFORMATION (bandeau défilant en haut de la page) ====
-   Pour ajouter, modifier ou supprimer un message : une ligne entre guillemets par message.
+   Les messages affichés viennent du fichier messages.txt (une ligne = un message).
+   La liste ci-dessous ne sert que si ce fichier est introuvable.
    Vitesse de lecture : VITESSE_INFOS pixels par seconde (60 = vitesse moyenne). */
 const INFOS=[
   "Commandez sur WhatsApp au +221 77 812 40 43 : choisissez vos produits, envoyez votre panier, je vous confirme la livraison.",
@@ -528,9 +529,11 @@ function renderCart(){
 const tg=document.getElementById("toggle"), sh=document.getElementById("sheet");
 tg.onclick=()=>{sh.hidden=!sh.hidden;tg.setAttribute("aria-expanded",!sh.hidden);tg.textContent=sh.hidden?"Voir":"Fermer"};
 
-function buildTicker(){
+async function buildTicker(){
   const t=document.getElementById("tickerTrack");
-  const one=INFOS.map(m=>`<span>${m}</span>`).join("");
+  try{const r=await fetch("messages.txt",{cache:"no-store"});if(r.ok){const l=(await r.text()).split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith("#"));if(l.length)INFOS.splice(0,INFOS.length,...l)}}catch(e){}
+  const esc=x=>x.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const one=INFOS.map(m=>`<span>${esc(m)}</span>`).join("");
   t.innerHTML=`<div style="display:contents">${one}</div><div aria-hidden="true" style="display:contents">${one}</div>`;
   requestAnimationFrame(()=>{t.style.setProperty("--dur",(t.scrollWidth/2/VITESSE_INFOS)+"s")});
 }
