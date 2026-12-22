@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>Le Vestiaire avec Longrich · Produits Longrich au Sénégal</title>
-<meta name="description" content="Boutique Longrich du Coach Alassane Thiam au Sénégal : hygiène, beauté et bien-être, commande sur WhatsApp, conseils, formations et adhésion.">
+<title>Le Vestiaire du Coach Longrich · Produits Longrich au Sénégal</title>
+<meta name="description" content="Le Vestiaire du Coach Longrich : boutique du Coach Alassane Thiam au Sénégal : hygiène, beauté et bien-être, commande sur WhatsApp, conseils, formations et adhésion.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Figtree:wght@400;500;600;700&display=swap">
 </head><body>
@@ -223,7 +223,7 @@ h1{font-size:clamp(34px,7vw,62px);line-height:.98}
 <div class="ticker" id="ticker" role="region" aria-label="Informations"><div class="ticker-track" id="tickerTrack"></div></div>
 <nav class="nav" aria-label="Menu principal">
   <div class="wrap">
-    <a class="brand" href="#top">Le <b>Vestiaire</b></a>
+    <a class="brand" href="#top">Le <b>Vestiaire</b> du Coach</a>
     <div class="links">
       <a href="#boutique">Boutique</a>
       <a href="#conseils">Conseils</a>
@@ -235,7 +235,7 @@ h1{font-size:clamp(34px,7vw,62px);line-height:.98}
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">Le Vestiaire avec Longrich Sénégal</div>
+      <div class="eyebrow">Le Vestiaire du Coach Longrich · Sénégal</div>
       <h1>En forme, propre et bien dans sa peau. Au quotidien.</h1>
       <p class="lede">Choisissez vos produits, ajoutez-les au panier, puis envoyez votre commande sur WhatsApp. Je vous confirme la disponibilité et la livraison.</p>
       <div class="badges">
@@ -334,7 +334,7 @@ h1{font-size:clamp(34px,7vw,62px);line-height:.98}
     <div class="join-card">
       <div class="join-txt">
         <div class="eyebrow">Rejoindre l'équipe</div>
-        <h2 id="join-title">Envie de devenir partenaire Longrich ? Entrez dans le vestiaire.</h2>
+        <h2 id="join-title">Envie de devenir partenaire Longrich ? Entrez dans le vestiaire du Coach.</h2>
         <ul>
           <li>Accompagnement personnalisé dès votre inscription</li>
           <li>Coaching gratuit : démarrage, vente, organisation</li>
@@ -342,7 +342,7 @@ h1{font-size:clamp(34px,7vw,62px);line-height:.98}
         </ul>
         <small>Tous les niveaux et leur coût sont détaillés ci-dessous, et expliqués avant tout engagement.</small>
       </div>
-      <a class="join-btn" href="https://wa.me/221778124043?text=Bonjour%20Coach%2C%20je%20souhaite%20rejoindre%20le%20r%C3%A9seau%20Longrich%20avec%20Le%20Vestiaire." target="_blank" rel="noopener">Je veux rejoindre l'équipe</a>
+      <a class="join-btn" href="https://wa.me/221778124043?text=Bonjour%20Coach%2C%20je%20souhaite%20rejoindre%20le%20r%C3%A9seau%20Longrich%20avec%20Le%20Vestiaire%20du%20Coach%20Longrich." target="_blank" rel="noopener">Je veux rejoindre l'équipe</a>
     </div>
     <div class="packs">
       <h3>Devenir partenaire au Sénégal</h3>
@@ -406,7 +406,7 @@ h1{font-size:clamp(34px,7vw,62px);line-height:.98}
 <footer>
   <div class="wrap">
     <p><strong>Commandes et conseils :</strong> <span class="phone">+221 77 812 40 43</span> (WhatsApp)</p>
-    <p>Le Vestiaire avec Longrich est tenu par Coach Alassane Thiam, distributeur indépendant des produits Longrich. Ce site n'est pas le site officiel de la marque.</p>
+    <p>Le Vestiaire du Coach Longrich est tenu par Coach Alassane Thiam, distributeur indépendant des produits Longrich. Ce site n'est pas le site officiel de la marque.</p>
     <p>Les compléments alimentaires ne remplacent pas une alimentation variée ni un avis médical. Demandez conseil en cas de grossesse, de traitement ou pour un enfant. Aucun produit de cette boutique n'est un médicament : en cas de problème de santé, consultez un médecin et ne modifiez pas votre traitement.</p>
   </div>
 </footer>
@@ -499,7 +499,7 @@ function card(p){
   const [id,name,c,pc,img,desc]=p, n=cart[id]||0;
   const thumb=1?`<img src="img/v2/${id}.jpg" alt="${name}" loading="lazy">`:`<div class="ph"><div><b>${initials(name)}</b><span>Photo à venir</span></div></div>`;
   if(SOON.has(id)){
-    const msg=encodeURIComponent(`Bonjour Le Vestiaire, prévenez-moi quand ce produit sera disponible : ${name}`);
+    const msg=encodeURIComponent(`Bonjour Coach, prévenez-moi quand ce produit sera disponible : ${name}`);
     return `<article class="card is-soon"><div class="thumb">${thumb}<span class="tag">${c}</span><span class="soon">Bientôt disponible</span></div><div class="body"><h3 class="name">${name}</h3><p class="desc">${desc}</p><div class="row"><span class="price">${fmt(pc)}</span><a class="wait" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Me prévenir</a></div></div></article>`;
   }
   const ctl=n?`<div class="qty"><button type="button" data-d="-1" data-id="${id}" aria-label="Retirer un">−</button><output>${n}</output><button type="button" data-d="1" data-id="${id}" aria-label="Ajouter un">+</button></div>`
@@ -520,7 +520,7 @@ function renderCart(){
   document.getElementById("total").textContent=fmt(total);
   document.getElementById("items").textContent=count?count+" article"+(count>1?"s":""):"Panier vide";
   document.getElementById("lines").innerHTML=rows.map(r=>`<li><span>${r.n} × ${r.p[1]}</span><span>${fmt(r.p[3]*r.n)}</span></li>`).join("")||"<li><span>Ajoutez des produits pour commencer.</span><span></span></li>";
-  const msg="Bonjour Le Vestiaire, je souhaite commander :\n"+rows.map(r=>`- ${r.n} x ${r.p[1]} (${fmt(r.p[3]*r.n)})`).join("\n")+`\nTotal : ${fmt(total)}\nMon nom :\nMon quartier pour la livraison :`;
+  const msg="Bonjour Coach, je souhaite commander :\n"+rows.map(r=>`- ${r.n} x ${r.p[1]} (${fmt(r.p[3]*r.n)})`).join("\n")+`\nTotal : ${fmt(total)}\nMon nom :\nMon quartier pour la livraison :`;
   const wa=document.getElementById("wa");
   wa.href=count?`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`:"#";
   wa.setAttribute("aria-disabled",count?"false":"true");
