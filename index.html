@@ -59,6 +59,10 @@ main{padding-block:20px 120px}
 .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
 .name{font-weight:600;font-size:15px;line-height:1.3;margin:0}
 .desc{color:var(--muted);font-size:13px;margin:0;flex:1}
+.fmt{font-size:13px;font-weight:600;color:var(--leaf);margin:0}
+.use{font-size:12px;color:var(--muted);margin:0}
+.cat-title{grid-column:1/-1;font-family:var(--display);font-size:24px;line-height:1.1;margin:12px 0 0;display:flex;align-items:baseline;gap:10px}
+.cat-title small{font-family:var(--body);font-size:13px;font-weight:500;font-style:normal;text-transform:none;color:var(--muted)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 .price{font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
 .price small{font-weight:500;color:var(--muted);font-size:11px}
@@ -436,53 +440,61 @@ const VITESSE_INFOS=60;
 /* Produits du carrousel « Produits phares » (identifiants du catalogue ci-dessous) */
 const PHARES=["dent-gm","savon","sod","gel-or","cafe","ginger","the","vitc","calcium","shampoing","creme-main","antidouleur","huile-gm","senteur"];
 const WA="221778124043";
-const CATS=["Tout","Bucco-dentaire","Corps & peau","Bien-être","Maison & divers"];
-// [id, nom, catégorie, prix, image, description]
+const CATS=["Tout","Bucco-dentaire","Soins du corps","Bain & cheveux","Compléments","Boissons & thés","Hygiène féminine","Accessoires"];
+// Source : Catalogue Longrich Sénégal 2026, bureau de Yoff APECSY. Prix de vente conseillés uniquement.
+// [id, nom, catégorie, prix, format, description, utilisation]
+const DOSE="Suivre la dose indiquée sur l'emballage.";
 const P=[
- ["dent-pm","Pâte dentifrice thé blanc 100 g (PM)","Bucco-dentaire",2800,"dentifrice","Menthe, extrait de thé blanc et xylitol. Petit format."],
- ["dent-gm","Pâte dentifrice thé blanc 200 g (GM)","Bucco-dentaire",4800,"dentifrice","Le même dentifrice en grand format familial."],
- ["dent-enfant","Dentifrice enfants à la fraise","Bucco-dentaire",2800,"dent-enfant","Goût fraise, pour les enfants. Utilisation sous la surveillance d'un adulte."],
- ["brosse","Brosse à dents adulte","Bucco-dentaire",1500,"brosse","Brosse souple, coloris vert, bleu ou rose : précisez dans votre message."],
- ["senteur","Senteur bouche (spray)","Bucco-dentaire",3600,"senteur","Spray thé blanc et menthe, à garder dans la poche."],
- ["sod","Lait SOD au placenta ovin","Corps & peau",5400,"sod","Lait corporel hydratant à la vitamine E, 200 ml."],
- ["lotion","Lotion corporelle rajeunissante","Corps & peau",5400,"lotion","Hydrate et adoucit la peau, 165 ml."],
- ["huile-gm","Snake Oil sérum (120 ml)","Corps & peau",6000,"huile","Huile multi-usage : cheveux, massage et peau sèche (talons, coudes)."],
- ["huile-pm","Snake Oil gel (80 ml)","Corps & peau",5000,"huile-pm","Soin pour la peau, apprécié en massage des muscles fatigués."],
- ["creme-main","Crème mains éclaircissante","Corps & peau",4800,"creme-main","Hydrate et adoucit les mains, tube de 100 g."],
- ["serviette","Serviettes hygiéniques Superbklean (détail)","Corps & peau",5000,"serviette","Flux faible, normal, fort ou protège-slips : précisez dans votre message."],
- ["savon","Savon charbon de bambou (paquet de 3)","Corps & peau",7800,"savon","Nettoyage en profondeur, 3 pains de 100 g."],
- ["serviette-ps","Protège-slips Superbklean (détail)","Corps & peau",5000,"serviette","Protège-slips pour le quotidien."],
- ["shampoing","Shampoing 2 en 1 démêlant (300 ml)","Corps & peau",7800,"shampoing","Lave et démêle en un seul geste."],
- ["gel-olive","Gel douche à l'olive Golden (1 L)","Corps & peau",11500,"gel-olive","Huile de bain parfumée à l'olive, flacon pompe d'1 litre."],
- ["gel-or","Gel d'or : gel douche Snake Brightening (380 ml)","Corps & peau",8500,"gel-or","Gel douche à l'extrait de serpent, pour une peau nette et éclatante."],
- ["body-wash","Gel douche au thé vert (300 ml)","Corps & peau",8000,"bodywash","Gel douche parfumé aux extraits de thé vert, pour tous les types de peau."],
- ["deo","Déodorant","Corps & peau",4200,"deo","Fraîcheur toute la journée."],
- ["the","Thé vert digestion (15 sachets)","Bien-être",7800,"the","Thé NutriVRich Green Tea, pour le confort digestif."],
- ["cafe","Café au cordyceps","Bien-être",6600,"cafe","Café instantané, 10 sticks de 18 g."],
- ["ginger","Boisson black ginger (Vitamin Drink)","Bien-être",3500,"ginger","Canette au cordyceps militaris et au gingembre noir."],
- ["calcium","Calcium à croquer multi-minéraux","Bien-être",13200,"calcium","Complément alimentaire, 100 comprimés."],
- ["vitc","Vitamine C à croquer (orange)","Bien-être",12600,"vitc","Complément alimentaire, 60 comprimés."],
- ["arthro","Arthro : glucosamine, chondroïtine et gingembre","Bien-être",24000,"arthro","Complément alimentaire. Demandez conseil avant achat."],
- ["berry","Berry oil : huile d'argousier (120 gélules)","Bien-être",36500,"berry","Complément alimentaire. Demandez conseil avant achat."],
- ["antidouleur","Herbal cooling gel : gel rafraîchissant à la menthe (20 g)","Corps & peau",4500,"gel-menthe","Rafraîchit et apaise, soulage les démangeaisons dues aux piqûres de moustiques et d'insectes."],
- ["moustique","Anti-moustique","Maison & divers",4800,"moustique","Protection contre les piqûres."],
- ["lotion-menthe","Lotion de massage à la menthe","Corps & peau",2000,null,"Lotion aux plantes naturelles et à la menthe, pour le massage."],
- ["shampoing-the","Shampoing au thé blanc (200 ml)","Corps & peau",4200,"shampoing-the","Antipelliculaire, nourrit et fortifie les cheveux."],
- ["serviette-carton","Serviettes hygiéniques Superbklean (carton, 19 pièces)","Corps & peau",67200,"serviette-carton","Le carton complet, à l'anion. Formats au choix : précisez dans votre message."],
- ["ps-carton","Protège-slips Superbklean (carton, 16 pièces)","Corps & peau",67200,"serviette-carton","Le carton complet de protège-slips, à l'anion."],
- ["brosse-enfant","Brosse à dents enfants avec poupée cadeau","Bucco-dentaire",1500,"brosse-enfant","Brosse souple pour enfants, livrée avec une petite poupée."],
- ["prebiotic","Lait de soja prébiotique (10 sticks)","Bien-être",10800,"prebiotic","Poudre de crème de soja prébiotique, à base de soja naturel."],
- ["the-tension","Thé marron tension et diabète (15 sachets)","Bien-être",7800,null,"Thé NutriVRich Brown Tea. Ne remplace pas un traitement : demandez conseil."],
- ["the-minceur","Thé rose minceur (15 sachets)","Bien-être",7800,null,"Thé NutriVRich Pink Tea, à associer à une alimentation équilibrée."],
- ["gentleman","Gentleman's Superior (60 comprimés)","Bien-être",25200,"gentleman","Complément alimentaire pour homme : énergie et dynamisme. Demandez conseil avant achat."],
- ["lady","Lady's Superior (60 comprimés)","Bien-être",25200,"lady","Vitamines et minéraux pour la femme. Demandez conseil avant achat."],
- ["sleep","Sleep Nutrients (60 comprimés)","Bien-être",25200,"sleep","Complément à la mélatonine, à prendre le soir. Demandez conseil avant achat."],
- ["cordyceps","Cordyceps militaris (60 gélules)","Bien-être",87500,"cordyceps-gel","Complément alimentaire. Demandez conseil avant achat."],
- ["libao","Libao (Leopower), 160 gélules","Bien-être",30000,null,"Complément alimentaire pour homme. Demandez conseil avant achat."],
- ["mengqian","Mengqian (160 comprimés)","Bien-être",30000,null,"Complément alimentaire pour femme. Demandez conseil avant achat."],
- ["kit-demo","Kit de démonstration","Maison & divers",25200,null,"Kit pour présenter et faire tester les produits."],
- ["ph","Réactif de pH et carte de comparaison","Maison & divers",2000,null,"Pour mesurer le pH de l'eau."],
- ["gobelet","Gobelet alcalin π","Maison & divers",60000,"gobelet","Renseignez-vous sur le modèle disponible."]
+ ["dent-gm","Pâte dentifrice au thé blanc","Bucco-dentaire",4800,"200 g","Formule sans fluor au thé blanc, pour une haleine fraîche. Grand format familial.","Brosser 2 à 3 fois par jour pendant 2 minutes."],
+ ["dent-pm","Pâte dentifrice au thé blanc","Bucco-dentaire",2800,"100 g","La même formule sans fluor en format pratique, pour le sac ou le voyage.","Brosser 2 à 3 fois par jour."],
+ ["dent-enfant","Pâte dentifrice enfants","Bucco-dentaire",2800,"Goût fraise","Formule douce conçue pour les enfants, au bon goût de fraise.","Une petite noisette de pâte, sous la surveillance d'un adulte."],
+ ["senteur","Senteur de bouche","Bucco-dentaire",3600,"Spray 15 g","Spray au thé blanc pour une haleine fraîche à tout moment.","1 à 2 pulvérisations dans la bouche, à tout moment de la journée."],
+
+ ["savon","Savon noir au charbon de bambou","Soins du corps",7800,"3 × 100 g","Nettoie en profondeur et purifie la peau.","Faire mousser sur peau humide, masser puis rincer. Visage et corps."],
+ ["sod","Lait de corps au placenta de mouton (SOD)","Soins du corps",5400,"200 ml","N'éclaircit pas, ne noircit pas : garde le teint naturel et une peau lumineuse.","Appliquer sur peau propre et sèche, matin et soir."],
+ ["lotion","Lotion rajeunissante","Soins du corps",5400,"165 ml","Lotion corporelle au collagène : adoucit, protège et hydrate la peau.","Appliquer en massage léger après la douche."],
+ ["huile-gm","Snake Oil sérum","Soins du corps",6000,"120 ml","Huile multi-usage : nourrit les cheveux, sert au massage et hydrate la peau sèche.","Quelques gouttes sur les cheveux, la peau ou pour le massage."],
+ ["huile-pm","Snake Oil gel","Soins du corps",5000,"80 ml","Soin pour la peau, apprécié en massage des muscles fatigués.","Masser la zone concernée jusqu'à pénétration."],
+ ["creme-main","Crème à mains réparatrice Q10","Soins du corps",4800,"100 g","Adoucit les mains et aide à prévenir les gerçures.","Appliquer sur les mains aussi souvent que nécessaire."],
+ ["lotion-menthe","Lotion de massage à la menthe","Soins du corps",2000,"Spray","Aux plantes naturelles et à la menthe, rafraîchit les muscles fatigués.","Pulvériser sur la zone et masser légèrement."],
+ ["antidouleur","Gel rafraîchissant et apaisant (Herbal cooling gel)","Soins du corps",4500,"20 g","Gel aux plantes qui soulage les démangeaisons dues aux piqûres de moustiques et d'insectes.","Appliquer une fine couche sur la zone concernée."],
+ ["deo","Déodorant antitranspirant","Soins du corps",4200,"Roll-on 50 ml","Fraîcheur longue durée, parfum agréable, ne tache pas les vêtements.","Appliquer sous les aisselles propres et sèches."],
+ ["moustique","Anti-moustique","Soins du corps",4800,"195 ml","Spray au parfum floral qui protège les parties exposées du corps.","Pulvériser sur la peau exposée ; renouveler si nécessaire."],
+
+ ["gel-or","Gel d'or : Snake Brightening Shower Gel","Bain & cheveux",8500,"380 ml","Gel douche à l'extrait de bile de serpent, pour une peau éclatante et douce.","Appliquer sur peau mouillée, faire mousser, rincer."],
+ ["body-wash","Gel douche au thé vert","Bain & cheveux",8000,"300 ml","Parfumé, aux extraits de thé vert, pour tous les types de peau.","Appliquer sur peau mouillée, faire mousser, rincer."],
+ ["gel-olive","Gel douche à l'olive","Bain & cheveux",11500,"1 L","Grand format familial à base d'olives dorées, pour tous les types de peau.","Appliquer sur peau mouillée, faire mousser, rincer."],
+ ["shampoing","Shampoing 2 en 1 démêlant","Bain & cheveux",7800,"300 ml","Shampoing antipelliculaire qui nourrit, démêle et fortifie les cheveux.","Masser le cuir chevelu, laisser agir 1 minute, rincer."],
+ ["shampoing-the","Shampoing au thé blanc","Bain & cheveux",4200,"200 ml","Nourrissant et réparateur, fortifie les cheveux.","Masser le cuir chevelu, rincer abondamment."],
+
+ ["calcium","Calcium","Compléments",13200,"100 comprimés","Calcium, fer et zinc à croquer, goût lait.",DOSE],
+ ["arthro","Arthro Supreviver (glucosamine et chondroïtine)","Compléments",24000,"60 comprimés","Complément pour le confort des articulations. Demandez conseil avant achat.",DOSE],
+ ["vitc","Vitamine C","Compléments",12600,"60 comprimés à croquer","Antioxydant au goût orange. Contribue à réduire la fatigue.",DOSE],
+ ["berry","Berry Oil (huile d'argousier)","Compléments",36500,"120 capsules","Huile d'argousier riche en antioxydants. Demandez conseil avant achat.",DOSE],
+ ["libao","Libao","Compléments",30000,"160 gélules","Complément alimentaire destiné à l'homme. Demandez conseil avant achat.",DOSE],
+ ["mengqian","Mengqian","Compléments",30000,"160 gélules","Complément alimentaire destiné à la femme. Demandez conseil avant achat.",DOSE],
+ ["gentleman","Gentleman's Superior","Compléments",25200,"60 comprimés","Complément pour homme : énergie et dynamisme. Demandez conseil avant achat.",DOSE],
+ ["lady","Lady's Superior","Compléments",25200,"60 comprimés","Vitamines et minéraux pour la vitalité de la femme. Demandez conseil avant achat.",DOSE],
+ ["sleep","Sleep Nutrients","Compléments",25200,"60 comprimés","Complément à la mélatonine. Demandez conseil avant achat.","Suivre la dose indiquée sur l'emballage, le soir."],
+ ["cordyceps","Cordyceps militaris","Compléments",87500,"60 gélules","Champignon reconnu en tradition asiatique. Demandez conseil avant achat.",DOSE],
+
+ ["cafe","Café Cordyceps","Boissons & thés",6600,"10 sachets","Café instantané au Cordyceps, pour l'énergie et la vitalité.","1 sachet dans une tasse d'eau chaude."],
+ ["ginger","Black Ginger (Vitamin Drink)","Boissons & thés",3500,"Canette 250 ml","Boisson au Cordyceps et au gingembre noir.","À boire bien frais."],
+ ["the","Thé vert transit","Boissons & thés",7800,"15 sachets","Thé Nutri V Rich pour le confort digestif.","1 sachet infusé dans une tasse d'eau chaude."],
+ ["the-tension","Thé marron tension et glycémie","Boissons & thés",7800,"15 sachets","Thé Nutri V Rich. Ne remplace pas un traitement : demandez conseil.","1 sachet infusé dans une tasse d'eau chaude."],
+ ["the-minceur","Thé rose minceur","Boissons & thés",7800,"15 sachets","Thé Nutri V Rich, à associer à une alimentation équilibrée.","1 sachet infusé dans une tasse d'eau chaude."],
+ ["prebiotic","Lait de soja prébiotique","Boissons & thés",10800,"10 sticks","Poudre de crème de soja à base de soja naturel, sans OGM.","1 stick dans un verre d'eau tiède ou chaude, bien mélanger."],
+ ["gobelet","Gobelet alcalin π (Classy Style Cup)","Boissons & thés",60000,"Acier inoxydable","Gobelet isotherme à double paroi.","Remplir d'eau, laisser reposer quelques minutes avant de boire."],
+
+ ["serviette-carton","Serviettes hygiéniques à l'anion","Hygiène féminine",67200,"Carton de 19 paquets","Le carton complet. Flux au choix : précisez dans votre message.","Changer régulièrement selon le flux."],
+ ["ps-carton","Protège-slips à l'anion","Hygiène féminine",67200,"Carton de 16 paquets","Protection légère au quotidien, le carton complet.","1 protège-slip par jour, à changer selon les besoins."],
+ ["serviette","Serviettes hygiéniques à l'anion","Hygiène féminine",4500,"1 paquet","Vendues au détail. Flux au choix : précisez dans votre message.","Changer régulièrement selon le flux."],
+ ["serviette-ps","Protège-slips à l'anion","Hygiène féminine",5000,"1 paquet","Le même produit que le carton, vendu au détail.","À changer selon les besoins."],
+
+ ["brosse","Brosse à dents adulte","Accessoires",1500,"Coloris variés","Brossage efficace et doux pour les gencives. Précisez le coloris dans votre message.","Changer tous les 3 mois."],
+ ["brosse-enfant","Brosse à dents enfant","Accessoires",1500,"Coloris variés","Brosse adaptée aux enfants, avec un petit cadeau.","Changer tous les 3 mois."],
+ ["kit-demo","Kit de démonstration","Accessoires",25200,"Mallette","Mallette complète pour faire la démonstration de l'eau alcaline.","Outil de présentation pour les partenaires."],
+ ["ph","Réactif de pH et carte de comparaison","Accessoires",2000,"Flacon","Pour mesurer le pH de l'eau lors des démonstrations.","Quelques gouttes dans l'eau, comparer la couleur."]
 ];
 const fmt=n=>n.toLocaleString("fr-FR").replace(/ | /g," ")+" FCFA";
 let cat="Tout", q="", cart={};
@@ -495,21 +507,23 @@ document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim(
 
 // Produits bientôt disponibles : visibles, mais pas commandables
 const SOON=new Set(["gentleman","lady","sleep"]);
-const initials=n=>n.replace(/\(.*?\)/g,"").split(" ").filter(w=>w.length>2).slice(0,2).join(" ");
+// Nom complet avec le format, pour le panier et WhatsApp
+const full=p=>`${p[1]} (${p[4]})`;
 function card(p){
-  const [id,name,c,pc,img,desc]=p, n=cart[id]||0;
-  const thumb=1?`<img src="img/v2/${id}.jpg" alt="${name}" loading="lazy">`:`<div class="ph"><div><b>${initials(name)}</b><span>Photo à venir</span></div></div>`;
+  const [id,name,c,pc,format,desc,usage]=p, n=cart[id]||0;
+  const thumb=`<img src="img/v2/${id}.jpg" alt="${name}, ${format}" loading="lazy">`;
+  const info=`<h3 class="name">${name}</h3><p class="fmt">${format}</p><p class="desc">${desc}</p><p class="use"><b>Utilisation :</b> ${usage}</p>`;
   if(SOON.has(id)){
-    const msg=encodeURIComponent(`Bonjour Coach, prévenez-moi quand ce produit sera disponible : ${name}`);
-    return `<article class="card is-soon"><div class="thumb">${thumb}<span class="tag">${c}</span><span class="soon">Bientôt disponible</span></div><div class="body"><h3 class="name">${name}</h3><p class="desc">${desc}</p><div class="row"><span class="price">${fmt(pc)}</span><a class="wait" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Me prévenir</a></div></div></article>`;
+    const msg=encodeURIComponent(`Bonjour Coach, prévenez-moi quand ce produit sera disponible : ${full(p)}`);
+    return `<article class="card is-soon"><div class="thumb">${thumb}<span class="soon">Bientôt disponible</span></div><div class="body">${info}<div class="row"><span class="price">${fmt(pc)}</span><a class="wait" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Me prévenir</a></div></div></article>`;
   }
   const ctl=n?`<div class="qty"><button type="button" data-d="-1" data-id="${id}" aria-label="Retirer un">−</button><output>${n}</output><button type="button" data-d="1" data-id="${id}" aria-label="Ajouter un">+</button></div>`
              :`<button class="add" type="button" data-d="1" data-id="${id}">Ajouter</button>`;
-  return `<article class="card"><div class="thumb">${thumb}<span class="tag">${c}</span></div><div class="body"><h3 class="name">${name}</h3><p class="desc">${desc}</p><div class="row"><span class="price">${fmt(pc)}</span>${ctl}</div></div></article>`;
+  return `<article class="card"><div class="thumb">${thumb}</div><div class="body">${info}<div class="row"><span class="price">${fmt(pc)}</span>${ctl}</div></div></article>`;
 }
 function render(){
-  const list=P.filter(p=>(cat==="Tout"||p[2]===cat)&&(!q||(p[1]+" "+p[5]).toLowerCase().includes(q)));
-  document.getElementById("grid").innerHTML=list.map(card).join("");
+  const list=P.filter(p=>(cat==="Tout"||p[2]===cat)&&(!q||(p[1]+" "+p[2]+" "+p[4]+" "+p[5]).toLowerCase().includes(q)));
+  document.getElementById("grid").innerHTML=CATS.slice(1).map(c=>{const l=list.filter(p=>p[2]===c);return l.length?`<h2 class="cat-title">${c}<small>${l.length} produit${l.length>1?"s":""}</small></h2>`+l.map(card).join(""):""}).join("");
   document.getElementById("count").textContent=list.length+" produit"+(list.length>1?"s":"");
   renderCart();
 }
@@ -520,8 +534,8 @@ function renderCart(){
   const total=rows.reduce((s,r)=>s+r.p[3]*r.n,0), count=rows.reduce((s,r)=>s+r.n,0);
   document.getElementById("total").textContent=fmt(total);
   document.getElementById("items").textContent=count?count+" article"+(count>1?"s":""):"Panier vide";
-  document.getElementById("lines").innerHTML=rows.map(r=>`<li><span>${r.n} × ${r.p[1]}</span><span>${fmt(r.p[3]*r.n)}</span></li>`).join("")||"<li><span>Ajoutez des produits pour commencer.</span><span></span></li>";
-  const msg="Bonjour Coach, je souhaite commander :\n"+rows.map(r=>`- ${r.n} x ${r.p[1]} (${fmt(r.p[3]*r.n)})`).join("\n")+`\nTotal : ${fmt(total)}\nMon nom :\nMon quartier pour la livraison :`;
+  document.getElementById("lines").innerHTML=rows.map(r=>`<li><span>${r.n} × ${full(r.p)}</span><span>${fmt(r.p[3]*r.n)}</span></li>`).join("")||"<li><span>Ajoutez des produits pour commencer.</span><span></span></li>";
+  const msg="Bonjour Coach, je souhaite commander :\n"+rows.map(r=>`- ${r.n} x ${full(r.p)} : ${fmt(r.p[3]*r.n)}`).join("\n")+`\nTotal : ${fmt(total)}\nMon nom :\nMon quartier pour la livraison :`;
   const wa=document.getElementById("wa");
   wa.href=count?`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`:"#";
   wa.setAttribute("aria-disabled",count?"false":"true");
@@ -539,8 +553,8 @@ async function buildTicker(){
 }
 function buildMarquee(){
   const t=document.getElementById("mTrack");
-  const items=PHARES.map(id=>P.find(p=>p[0]===id)).filter(Boolean).map(([id,name,c,pc])=>
-    `<div class="m-card"><img src="img/v2/${id}.jpg" alt="" loading="lazy"><div><b>${name}</b><span class="price">${fmt(pc)}</span><button class="add" type="button" data-d="1" data-id="${id}">Ajouter</button></div></div>`).join("");
+  const items=PHARES.map(id=>P.find(p=>p[0]===id)).filter(Boolean).map(([id,name,c,pc,format])=>
+    `<div class="m-card"><img src="img/v2/${id}.jpg" alt="" loading="lazy"><div><b>${name} ${format}</b><span class="price">${fmt(pc)}</span><button class="add" type="button" data-d="1" data-id="${id}">Ajouter</button></div></div>`).join("");
   t.innerHTML=`<div style="display:contents">${items}</div><div aria-hidden="true" style="display:contents">${items.replace(/<button /g,'<button tabindex="-1" ')}</div>`;
   requestAnimationFrame(()=>{t.style.setProperty("--dur",(t.scrollWidth/2/35)+"s")});
   const m=document.getElementById("marquee");let hold;
